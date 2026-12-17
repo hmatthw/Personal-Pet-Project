@@ -1,45 +1,40 @@
 import tkinter as tk
 
-#tkinter functions
-#tk.Label - shows text on screen
-#tk.Button - creates a button (requires a function to do something  tho)
-#tk.Entry - input something
-#tk.get - turns an input into a string
-#tk.int - turns an input into an integer
-#label.config - changes the text
-
 # screen display
 window = tk.Tk()
 window.title('Pet Simulator')
 window.geometry('1000x750')
 
-def greet():
-    name = entry.get()
-    label.config(text='Hello ' + name)
+test = tk.Frame()
+test.pack(pady=10)
 
-def double():
-    value = int(number.get())
-    label.config(text=value * 2)
+def un():
+    user = entry1.get()
+    gmail = entry2.get()
+    label1.config(text='Hello ' + user + ', '+ gmail)
 
-double_button = tk.Button(window, text='Double', fg='blue', command=double)
-double_button.pack()
+title = tk.Label(window, text='Login', fg='white', bg='black')
+title.pack(fill='x')
 
-number = tk.Entry(window)
-number.pack()
+username = tk.Label(test, text='Name')
+username.grid(row=2,column=0)
+entry1 = tk.Entry(test)
+entry1.grid(row=2,column=1)
 
-entry = tk.Entry(window)
-entry.pack()
+email = tk.Label(test, text='Email')
+email.grid(row=3, column=0)
+entry2 = tk.Entry(test)
+entry2.grid(row=3,column=1)
 
-button = tk.Button(window, text='Greet', fg='green',command=greet)
-button.pack()
+enter_button = tk.Button(window, text='Enter', command=un)
+enter_button.pack()
 
-label = tk.Label(window)
-label.pack()
-
-#Quit Button
 quit_button = tk.Button(window, text='Quit', fg='red',
                         command=window.destroy)
 quit_button.pack()
+
+label1 = tk.Label(window)
+label1.pack()
 window.mainloop()
 
 
