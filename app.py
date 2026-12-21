@@ -5,46 +5,70 @@ window = tk.Tk()
 window.title('Pet Simulator')
 window.geometry('1000x750')
 
-def un(event=None):
-    user = entry1.get()
-    gmail = entry2.get()
-    label1.config(text='Hello ' + user)
+#login data
+myuser = {
+    'display': 'matthewh403',
+    'real': 'matthew',
+    'password': '123'
+}
 
-title = tk.Label(window, text='Login', fg='white', bg='black')
+#frame to hold all widgets together, it covers the entire screen
+login_frame = tk.Frame(window)
+login_frame.pack(fill="both", expand=True)
+
+title = tk.Label(login_frame, text='Login', fg='white', bg='black')
 title.pack(fill='x')
 
-test = tk.Frame()
-test.pack(pady=10)
+#frame to hold 'username' and 'password' together
+form = tk.Frame(login_frame)
+form.pack(pady=10)
 
-username = tk.Label(test, text='Name')
-username.grid(row=2,column=0)
-entry1 = tk.Entry(test)
-entry1.grid(row=2,column=1)
+#start the game:
+def game():
+    login_frame.pack_forget()
+
+    game_frame = tk.Frame(window)
+    game_frame.pack(fill="both", expand=True)
+
+    tk.Label(game_frame, text=f"Welcome to Pet simulator, {myuser['real']}!").pack(pady=20)
+
+#login function
+def un(event=None):
+    user = entry1.get()
+    password = entry2.get()
+
+    if user == myuser["display"] and password == myuser["password"]:
+        game()
+    elif not user or not password:
+        label1.config(text="Missing information, try again.")
+    else:
+        label1.config(text="Incorrect username or password.")
+
+#enter username
+tk.Label(form, text="Username").grid(row=0, column=0)
+entry1 = tk.Entry(form)
+entry1.grid(row=0, column=1)
 entry1.delete(0, tk.END)
-entry1.bind('<Return>', un)
 
-email = tk.Label(test, text='Email')
-email.grid(row=3, column=0)
-entry2 = tk.Entry(test)
-entry2.grid(row=3,column=1)
+#enter password
+tk.Label(form, text="Password").grid(row=1, column=0)
+entry2 = tk.Entry(form, show="*")
+entry2.grid(row=1, column=1)
 entry2.delete(0, tk.END)
 
-enter_button = tk.Button(window, text='Enter', command=un)
+enter_button = tk.Button(login_frame, text='Enter', command=un)
 enter_button.pack()
 
-quit_button = tk.Button(window, text='Quit', fg='red',
+quit_button = tk.Button(login_frame, text='Quit', fg='red',
                         command=window.destroy)
 quit_button.pack()
 
-label1 = tk.Label(window, font=(24))
+label1 = tk.Label(login_frame, font=(24))
 label1.pack()
 
 
-
-
-
-
-
+entry1.bind('<Return>', un)
+entry2.bind('<Return>', un)
 
 
 window.mainloop()
