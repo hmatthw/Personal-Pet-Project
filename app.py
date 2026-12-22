@@ -1,4 +1,5 @@
 import tkinter as tk
+from tkinter import ttk
 
 # screen display
 window = tk.Tk()
@@ -23,8 +24,11 @@ title.pack(fill='x')
 form = tk.Frame(login_frame)
 form.pack(pady=10)
 
+#level bar
+progress = 0
+
 #start the game:
-def game():
+def load():
     login_frame.pack_forget()
 
     game_frame = tk.Frame(window)
@@ -32,13 +36,19 @@ def game():
 
     tk.Label(game_frame, text=f"Welcome to Pet simulator, {myuser['real']}!").pack(pady=20)
 
+    tk.Label(game_frame, text='Enter Pet Name').grid(row=0,column=0)
+    petname = tk.Entry(game_frame).grid(row=0,column=1)
+    petname.delete(0, tk.END)
+    pname = petname.get()
+    petname.pack_forget()
+
 #login function
 def un(event=None):
     user = entry1.get()
     password = entry2.get()
 
     if user == myuser["display"] and password == myuser["password"]:
-        game()
+        load()
     elif not user or not password:
         label1.config(text="Missing information, try again.")
     else:
