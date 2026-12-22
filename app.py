@@ -36,11 +36,11 @@ def load():
 
     tk.Label(game_frame, text=f"Welcome to Pet simulator, {myuser['real']}!").pack(pady=20)
 
-    tk.Label(game_frame, text='Enter Pet Name').grid(row=0,column=0)
-    petname = tk.Entry(game_frame).grid(row=0,column=1)
+    tk.Label(game_frame, text='Enter Pet Name').pack()
+    petname = tk.Entry(game_frame)
     petname.delete(0, tk.END)
     pname = petname.get()
-    petname.pack_forget()
+    petname.bind('<Return>', tk.Label(game_frame, text=f'Pet Name: {pname}').pack())
 
 #login function
 def un(event=None):
